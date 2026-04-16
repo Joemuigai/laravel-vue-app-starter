@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\ArchiveActivityLogs;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -26,3 +27,8 @@ Schedule::command('backup:run --only-db --filename-suffix=-snapshot')
     });
 
 Schedule::command('backup:monitor')->daily()->at('03:00');
+
+Schedule::call(fn (ArchiveActivityLogs $action) => $action->handle(60))
+    ->weekly()
+    ->at('02:00')
+    ->description('Archive activity logs older than 60 days to B2 and prune database');

@@ -15,6 +15,26 @@ use Throwable;
 final readonly class StorageService
 {
     /**
+     * Store raw content as a file on the given disk.
+     */
+    public function putContent(string $content, string $path, ?string $disk = null): bool
+    {
+        $disk ??= config('filesystems.default', 'local');
+
+        try {
+            return Storage::disk($disk)->put($path, $content, 'private');
+        } catch (Throwable $e) {
+            Log::error('StorageService putContent failure', [
+                'path' => $path,
+                'disk' => $disk,
+                'exception' => $e->getMessage(),
+            ]);
+
+            return false;
+        }
+    }
+
+    /**
      * Store a file on the given disk.
      *
      * @throws Throwable
@@ -54,6 +74,7 @@ final readonly class StorageService
      * Optimize an image and store it on the given disk as WebP.
      *
      * @param  array{max_width?: int, max_height?: int, quality?: int}  $options
+     *
      * @throws Throwable
      */
     public function optimizeAndPut(UploadedFile $file, string $path, array $options = [], ?string $disk = null): string

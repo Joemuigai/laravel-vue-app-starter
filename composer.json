@@ -17,6 +17,7 @@
         "league/flysystem-aws-s3-v3": "^3.32",
         "nunomaduro/essentials": "^1.2.0",
         "spatie/image": "^3.9.4",
+        "spatie/laravel-activitylog": "^4.12.3",
         "spatie/laravel-backup": "^10.2"
     },
     "require-dev": {
