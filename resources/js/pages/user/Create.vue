@@ -14,8 +14,8 @@ import { store } from '@/routes/register';
 
 <template>
     <AuthBase
-        title="Create an account"
-        description="Enter your details below to create your account"
+        title="Join the Platform"
+        description="Create your account to get started with FLORID"
     >
         <Head title="Register" />
 

@@ -22,8 +22,8 @@ defineProps<{
 
 <template>
     <AuthBase
-        title="Log in to your account"
-        description="Enter your email and password below to log in"
+        title="Welcome Back"
+        description="Enter your credentials to access your dashboard"
     >
         <Head title="Log in" />
 

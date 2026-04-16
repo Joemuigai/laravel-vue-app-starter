@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { cn } from '@/lib/utils';
+
 import { Link } from '@inertiajs/vue3';
 import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
@@ -50,10 +52,12 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
                         v-for="item in sidebarNavItems"
                         :key="toUrl(item.href)"
                         variant="ghost"
-                        :class="[
-                            'w-full justify-start',
-                            { 'bg-muted': isCurrentOrParentUrl(item.href) },
-                        ]"
+                        :class="
+                            cn(
+                                'w-full justify-start font-display text-base transition-all duration-300',
+                                isCurrentOrParentUrl(item.href) ? 'bg-black/5 dark:bg-white/10 font-bold' : 'text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5'
+                            )
+                        "
                         as-child
                     >
                         <Link :href="item.href">

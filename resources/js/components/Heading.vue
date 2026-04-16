@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { cn } from '@/lib/utils';
+
 type Props = {
     title: string;
     description?: string;
@@ -14,9 +16,10 @@ withDefaults(defineProps<Props>(), {
     <header :class="variant === 'small' ? '' : 'mb-8 space-y-0.5'">
         <h2
             :class="
-                variant === 'small'
-                    ? 'mb-0.5 text-base font-medium'
-                    : 'text-xl font-semibold tracking-tight'
+                cn(
+                    'font-display tracking-tight text-foreground',
+                    variant === 'small' ? 'mb-0.5 text-base font-semibold' : 'text-3xl font-bold tracking-tighter'
+                )
             "
         >
             {{ title }}

@@ -2,6 +2,8 @@
 
 @import 'tw-animate-css';
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
@@ -12,6 +14,9 @@
         Instrument Sans, ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    --font-display:
+        'Playfair Display', 'Playfair Display SC', serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -168,5 +173,52 @@
     }
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .bg-grain {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        filter: contrast(120%) brightness(100%);
+    }
+
+    .animate-reveal {
+        animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    @keyframes reveal {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Mesh Gradient helper */
+    .bg-mesh-editorial {
+        background-color: hsla(0, 0%, 98%, 1);
+        background-image: 
+            radial-gradient(at 0% 0%, hsla(210, 20%, 90%, 1) 0px, transparent 50%),
+            radial-gradient(at 50% 0%, hsla(240, 10%, 95%, 1) 0px, transparent 50%),
+            radial-gradient(at 100% 0%, hsla(330, 20%, 95%, 1) 0px, transparent 50%),
+            radial-gradient(at 0% 100%, hsla(210, 30%, 95%, 1) 0px, transparent 50%),
+            radial-gradient(at 50% 100%, hsla(0, 0%, 100%, 1) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, hsla(240, 20%, 90%, 1) 0px, transparent 50%);
+    }
+
+    .dark .bg-mesh-editorial {
+        background-color: hsla(240, 10%, 3%, 1);
+        background-image: 
+            radial-gradient(at 0% 0%, hsla(253, 16%, 10%, 1) 0px, transparent 50%),
+            radial-gradient(at 50% 0%, hsla(225, 39%, 18%, 1) 0px, transparent 50%),
+            radial-gradient(at 100% 0%, hsla(339, 49%, 18%, 1) 0px, transparent 50%),
+            radial-gradient(at 0% 100%, hsla(271, 49% , 15%, 1) 0px, transparent 50%),
+            radial-gradient(at 50% 100%, hsla(250, 20% , 5%, 1) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, hsla(262, 52%, 15%, 1) 0px, transparent 50%);
     }
 }

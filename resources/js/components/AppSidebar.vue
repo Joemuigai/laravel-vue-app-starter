@@ -40,8 +40,12 @@ const footerNavItems: NavItem[] = [
 </script>
 
 <template>
-    <Sidebar collapsible="icon" variant="inset">
-        <SidebarHeader>
+    <Sidebar collapsible="icon" variant="inset" class="overflow-hidden">
+        <!-- Textured Background -->
+        <div class="absolute inset-0 z-0 bg-mesh-editorial opacity-[0.05] pointer-events-none"></div>
+        <div class="absolute inset-0 z-0 bg-grain opacity-[0.02] pointer-events-none"></div>
+
+        <SidebarHeader class="relative z-10">
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
