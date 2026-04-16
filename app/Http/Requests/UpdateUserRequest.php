@@ -28,8 +28,19 @@ final class UpdateUserRequest extends FormRequest
                 'lowercase',
                 'email',
                 'max:255',
-                Rule::unique(User::class)->ignore($user->id),
+                Rule::unique(User::class)->ignore($user->id)->whereNull('deleted_at'),
             ],
+ 
+            'phone_number' => [
+                'nullable',
+                'string',
+                'max:20',
+                Rule::unique(User::class)->ignore($user->id)->whereNull('deleted_at'),
+            ],
+ 
+            'gender' => ['nullable', 'string', 'in:male,female,other'],
+ 
+            'date_of_birth' => ['nullable', 'date'],
         ];
     }
 }

@@ -4,20 +4,25 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\HasBlameable;
 use App\Models\Concerns\HasActivityLog;
 use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Spatie\Permission\Traits\HasRoles;
 
 /**
  * @property-read string $id
  * @property-read string $name
- * @property-read string $email
+ * @property-read string|null $phone_number
+ * @property-read string|null $gender
+ * @property-read CarbonInterface|null $date_of_birth
  * @property-read CarbonInterface|null $email_verified_at
  * @property-read string $password
  * @property-read string|null $remember_token
@@ -36,6 +41,20 @@ final class User extends Authenticatable implements MustVerifyEmail
     use HasUuids;
     use Notifiable;
     use TwoFactorAuthenticatable;
+    use HasRoles;
+    use SoftDeletes;
+    use HasBlameable;
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'phone_number',
+        'gender',
+        'date_of_birth',
+    ];
 
     /**
      * @var list<string>
@@ -56,6 +75,9 @@ final class User extends Authenticatable implements MustVerifyEmail
             'id' => 'string',
             'name' => 'string',
             'email' => 'string',
+            'phone_number' => 'string',
+            'gender' => 'string',
+            'date_of_birth' => 'date',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'remember_token' => 'string',

@@ -26,8 +26,16 @@ final class CreateUserRequest extends FormRequest
                 'max:255',
                 'email',
                 new ValidEmail,
-                Rule::unique(User::class),
+                Rule::unique(User::class)->whereNull('deleted_at'),
             ],
+            'phone_number' => [
+                'nullable',
+                'string',
+                'max:20',
+                Rule::unique(User::class)->whereNull('deleted_at'),
+            ],
+            'gender' => ['nullable', 'string', 'in:male,female,other'],
+            'date_of_birth' => ['nullable', 'date'],
             'password' => [
                 'required',
                 'confirmed',
