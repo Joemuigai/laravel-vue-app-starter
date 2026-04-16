@@ -14,7 +14,10 @@
         "laravel/fortify": "^1.36.2",
         "laravel/framework": "^13.5.0",
         "laravel/wayfinder": "^0.1.16",
-        "nunomaduro/essentials": "^1.2.0"
+        "league/flysystem-aws-s3-v3": "^3.32",
+        "nunomaduro/essentials": "^1.2.0",
+        "spatie/image": "^3.9.4",
+        "spatie/laravel-backup": "^10.2"
     },
     "require-dev": {
         "driftingly/rector-laravel": "^2.3.0",
